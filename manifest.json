@@ -1,0 +1,102 @@
+{
+  "id": "unifi-manager",
+  "name": "UniFi Manager",
+  "version": "0.1.0",
+  "description": "Inspect access points, switches, connected clients and PoE ports on a self-hosted UniFi Network site.",
+  "author": { "name": "sNyteXx", "url": "https://github.com/sNyteXx" },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/sNyteXx/termix-plugin-unifi",
+  "docs": "https://github.com/sNyteXx/termix-plugin-unifi/tree/main/docs",
+  "category": "Networking",
+  "icon": "Network",
+  "features": [
+    "Search access points, switches, connected clients and per-port power readings",
+    "Use a saved controller login and a SHA-256 certificate pin, directly or over an existing local forward",
+    "Return only aggregate counts and watts to automation clients on request"
+  ],
+  "env": [],
+  "engine": { "termix": ">=26.12.0", "api": "^2.9" },
+  "desktop": "server",
+  "capabilities": [
+    "users:read",
+    "hosts:read",
+    "credentials:read",
+    "network:sockets",
+    "network:serve",
+    "ui:surface"
+  ],
+  "contributes": {
+    "tabs": [
+      {
+        "id": "unifi-manager",
+        "titleKey": "plugin.name",
+        "icon": "Network",
+        "openFrom": ["rail"]
+      }
+    ],
+    "permissions": [
+      {
+        "name": "view",
+        "titleKey": "permission.title",
+        "descriptionKey": "permission.description",
+        "defaultRoles": ["admin"]
+      }
+    ],
+    "protocols": [{ "id": "unifi", "defaultPort": 8443 }],
+    "settings": {
+      "host": {
+        "fields": [
+          {
+            "key": "enableUnifi",
+            "type": "boolean",
+            "labelKey": "settings.enable",
+            "default": false,
+            "hidden": true,
+            "defaultable": false,
+            "permission": "admin.plugins.manage"
+          },
+          {
+            "key": "unifiPort",
+            "type": "number",
+            "labelKey": "settings.port",
+            "default": 8443,
+            "min": 1,
+            "max": 65535,
+            "hidden": true,
+            "defaultable": false,
+            "permission": "admin.plugins.manage"
+          },
+          {
+            "key": "unifiLocalForward",
+            "type": "boolean",
+            "labelKey": "settings.forward",
+            "default": false,
+            "hidden": true,
+            "defaultable": false,
+            "permission": "admin.plugins.manage"
+          },
+          {
+            "key": "unifiSite",
+            "type": "string",
+            "labelKey": "settings.site",
+            "default": "default",
+            "hidden": true,
+            "defaultable": false,
+            "permission": "admin.plugins.manage"
+          },
+          {
+            "key": "unifiFingerprint",
+            "type": "string",
+            "labelKey": "settings.fingerprint",
+            "default": "",
+            "hidden": true,
+            "defaultable": false,
+            "permission": "admin.plugins.manage"
+          }
+        ]
+      }
+    }
+  },
+  "locales": "locales",
+  "platforms": ["linux", "win32", "darwin"]
+}

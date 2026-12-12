@@ -1,0 +1,70 @@
+{
+  "plugin": {
+    "name": "UniFi Manager",
+    "description": "Inspect access points, switches, connected clients and PoE ports on a self-hosted UniFi Network site."
+  },
+  "permission": {
+    "title": "Read UniFi inventory",
+    "description": "Read network devices, clients and port power on accessible controllers. Requires an admin account."
+  },
+  "settings": {
+    "enable": "Enable UniFi Network",
+    "site": "Site ID",
+    "siteHint": "Use the segment after /manage/ in the site URL.",
+    "port": "HTTPS port",
+    "forward": "Use an existing local forward",
+    "forwardHint": "Connect to this port on the Termix server's loopback interface.",
+    "fingerprint": "Certificate SHA-256 fingerprint",
+    "pinHint": "Verify the controller certificate independently. Enter 64 hex digits, optionally separated by colons.",
+    "credential": "Saved password credential",
+    "select": "Select a read-only controller login"
+  },
+  "view": {
+    "host": "Controller",
+    "load": "Read site",
+    "refresh": "Refresh site",
+    "search": "Filter this list",
+    "loading": "Reading inventory…",
+    "empty": "No matching entries",
+    "setup": "Enable UniFi for a host and configure its login, site and certificate first.",
+    "choose": "Select a controller and read the site.",
+    "devices": "Access points & switches",
+    "clients": "Clients",
+    "poe": "PoE ports",
+    "online": "Online",
+    "offline": "Offline",
+    "state": "State {{code}}",
+    "ap": "Access point",
+    "switch": "Switch",
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "—",
+    "status": "{{site}} · {{time}}"
+  },
+  "column": {
+    "type": "Device",
+    "model": "Model",
+    "name": "Name",
+    "mac": "MAC",
+    "ip": "IP",
+    "state": "State",
+    "clients": "Clients",
+    "device": "Connected to",
+    "wired": "Wired",
+    "ssid": "SSID",
+    "port": "Port",
+    "enabled": "PoE enabled",
+    "watts": "Power (W)",
+    "mode": "Mode"
+  },
+  "error": {
+    "denied": "This view requires an admin account, UniFi permission and access to the host.",
+    "settings": "Check the site ID, port and SHA-256 fingerprint in the host editor.",
+    "credential": "Select a saved password credential in the UniFi host settings.",
+    "wait": "Please wait before refreshing. A rejected login pauses requests for one minute.",
+    "pin": "The certificate does not match. Verify the controller and its certificate independently.",
+    "login": "Controller login failed. Check the local account before retrying.",
+    "response": "The site did not return a valid inventory. Check the site ID and permissions.",
+    "controller": "Cannot read the controller. Check the connection and host settings."
+  }
+}

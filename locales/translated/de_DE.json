@@ -1,0 +1,70 @@
+{
+  "plugin": {
+    "name": "UniFi Manager",
+    "description": "Zeigt Access Points, Switches, verbundene Clients und PoE-Ports einer selbst gehosteten UniFi-Network-Site."
+  },
+  "permission": {
+    "title": "UniFi-Inventar lesen",
+    "description": "Netzwerkgeräte, Clients und Portleistung auf freigegebenen Controllern abrufen. Erfordert ein Administratorkonto."
+  },
+  "settings": {
+    "enable": "UniFi Network aktivieren",
+    "site": "Site-ID",
+    "siteHint": "Verwende den Abschnitt nach /manage/ in der Site-URL.",
+    "port": "HTTPS-Port",
+    "forward": "Bestehende lokale Weiterleitung verwenden",
+    "forwardHint": "Verbindet sich über diesen Port auf der Loopback-Adresse des Termix-Servers.",
+    "fingerprint": "SHA-256-Fingerabdruck des Zertifikats",
+    "pinHint": "Prüfe das Controller-Zertifikat unabhängig. Gib 64 Hexadezimalzeichen ein, wahlweise mit Doppelpunkten zwischen den Bytes.",
+    "credential": "Gespeicherte Zugangsdaten",
+    "select": "Controller-Konto mit Leserechten auswählen"
+  },
+  "view": {
+    "host": "Controller",
+    "load": "Site abrufen",
+    "refresh": "Site aktualisieren",
+    "search": "Liste filtern",
+    "loading": "Inventar wird geladen…",
+    "empty": "Keine passenden Einträge",
+    "setup": "Aktiviere UniFi für einen Host und hinterlege Anmeldung, Site und Zertifikat.",
+    "choose": "Wähle einen Controller aus und rufe die Site ab.",
+    "devices": "Access Points und Switches",
+    "clients": "Clients",
+    "poe": "PoE-Ports",
+    "online": "Online",
+    "offline": "Offline",
+    "state": "Status {{code}}",
+    "ap": "Access Point",
+    "switch": "Switch",
+    "yes": "Ja",
+    "no": "Nein",
+    "unknown": "—",
+    "status": "{{site}} · {{time}}"
+  },
+  "column": {
+    "type": "Gerät",
+    "model": "Modell",
+    "name": "Name",
+    "mac": "MAC",
+    "ip": "IP",
+    "state": "Status",
+    "clients": "Clients",
+    "device": "Verbunden mit",
+    "wired": "Kabel",
+    "ssid": "SSID",
+    "port": "Port",
+    "enabled": "PoE aktiviert",
+    "watts": "Leistung (W)",
+    "mode": "Modus"
+  },
+  "error": {
+    "denied": "Du benötigst ein Administratorkonto, UniFi-Berechtigung und Zugriff auf den Host.",
+    "settings": "Prüfe Site-ID, Port und SHA-256-Fingerabdruck in den Host-Einstellungen.",
+    "credential": "Wähle in den UniFi-Einstellungen des Hosts gespeicherte Zugangsdaten mit Passwort aus.",
+    "wait": "Bitte warte vor dem nächsten Abruf. Bei abgewiesener Anmeldung beträgt die Pause eine Minute.",
+    "pin": "Das Zertifikat stimmt nicht überein. Prüfe den Controller und sein Zertifikat unabhängig.",
+    "login": "Controller-Anmeldung fehlgeschlagen. Prüfe vor dem nächsten Versuch das lokale Konto.",
+    "response": "Die Site liefert kein gültiges Inventar. Prüfe Site-ID und Zugriffsrechte.",
+    "controller": "Controller nicht erreichbar. Prüfe die Verbindung und die Host-Einstellungen."
+  }
+}

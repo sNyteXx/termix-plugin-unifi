@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Termix-SSH/Termix/main/scripts/authz/authz.schema.json",
+  "seed": [],
+  "routes": {
+    "POST /plugin-api/unifi-manager/overview": {
+      "access": "admin",
+      "permission": "unifi-manager.view",
+      "resource": {
+        "kind": "host",
+        "min": "connect",
+        "key": "hostId"
+      },
+      "body": {
+        "hostId": "{{host}}",
+        "summaryOnly": true
+      },
+      "allowed": "any",
+      "note": "The CI host has no UniFi controller or pinned certificate."
+    }
+  }
+}
