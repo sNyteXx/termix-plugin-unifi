@@ -3,7 +3,7 @@ import { request, type IncomingMessage } from "node:http";
 import { isIP } from "node:net";
 import { connect } from "node:tls";
 import { resolveTarget } from "@termix-ssh/plugin-sdk/net-guard";
-import { inventory } from "./inventory.js";
+import { deviceSummary, inventory, summary } from "./inventory.js";
 
 export class ControllerError extends Error {
   constructor(public readonly code: "pin" | "login" | "response") {
@@ -21,7 +21,7 @@ interface Controller {
   password: string;
 }
 
-export async function overview(target: Controller) {
+export async function overview(target: Controller, summaryOnly: boolean) {
   const { host, localForward, port, pin, site, username, password } = target;
   const destination = localForward ? "127.0.0.1" : host;
   const { address } = await resolveTarget(destination, {
@@ -95,9 +95,15 @@ export async function overview(target: Controller) {
   );
   try {
     const base = "/api/s/" + site + "/stat/";
-    const devices = await call(base + "device");
-    const clients = await call(base + "sta");
-    return inventory(site, devices, clients);
+    if (summaryOnly) {
+      const counts = deviceSummary(await call(base + "device"));
+      return summary(counts, await call(base + "sta"));
+    }
+    return inventory(
+      site,
+      await call(base + "device"),
+      await call(base + "sta"),
+    );
   } finally {
     await call("/logout").catch(() => undefined);
   }

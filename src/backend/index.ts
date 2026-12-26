@@ -2,7 +2,6 @@ import type { Router } from "express";
 import type { PluginContext } from "@termix-ssh/plugin-sdk/backend";
 import { isIP } from "node:net";
 import { ControllerError, overview } from "./network.js";
-import { summary } from "./inventory.js";
 
 export function activate(ctx: PluginContext) {
   const router = ctx.http.router<Router>();
@@ -98,15 +97,18 @@ export function activate(ctx: PluginContext) {
           !/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,252}$/.test(host.ip)
         )
           return res.status(400).json({ error: "settings" });
-        const data = await overview({
-          host: host.ip,
-          site,
-          port,
-          localForward,
-          pin: fingerprint.replaceAll(":", "").toUpperCase(),
-          username: auth.username,
-          password: auth.password,
-        });
+        const data = await overview(
+          {
+            host: host.ip,
+            site,
+            port,
+            localForward,
+            pin: fingerprint.replaceAll(":", "").toUpperCase(),
+            username: auth.username,
+            password: auth.password,
+          },
+          summaryOnly,
+        );
         await ctx.audit.record({
           action: "unifi_overview",
           resourceType: "host",
@@ -114,7 +116,7 @@ export function activate(ctx: PluginContext) {
           details: summaryOnly ? "summary" : "inventory",
           success: true,
         });
-        return res.json(summaryOnly ? summary(data) : data);
+        return res.json(data);
       } catch (error) {
         if (error instanceof ControllerError && error.code === "login")
           cooldown = 60000;

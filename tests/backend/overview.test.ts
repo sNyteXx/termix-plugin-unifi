@@ -10,7 +10,7 @@ import { createMockCtx } from "@termix-ssh/plugin-sdk/testing";
 import type { PluginManifest } from "@termix-ssh/plugin-sdk/manifest";
 import manifestData from "../../manifest.json";
 import { activate } from "../../src/backend/index.js";
-import { inventory, summary } from "../../src/backend/inventory.js";
+import { deviceSummary, summary } from "../../src/backend/inventory.js";
 
 const manifest = manifestData as unknown as PluginManifest;
 const pem = execFileSync(
@@ -226,7 +226,42 @@ it("returns only aggregate counters for automation", async () => {
       poeWatts: 9.5,
     },
   });
-  expect(summary(inventory("test", [], [])).poeWatts).toBeNull();
+  expect(summary(deviceSummary([]), []).poeWatts).toBeNull();
+});
+it("counts without building detail rows and keeps unknown readings distinct from zero", () => {
+  const privateFields = {
+    get mac() {
+      throw new Error("summary used an identifier");
+    },
+    get name() {
+      throw new Error("summary used a name");
+    },
+  };
+  const devices = deviceSummary([
+    { type: "ugw", state: 1 },
+    Object.assign(Object.create(privateFields), { type: "uap", state: "1" }),
+    {
+      type: "usw",
+      port_table: [
+        { poe_mode: "off" },
+        { poe_enable: true },
+        { port_poe: true, poe_power: "0" },
+      ],
+    },
+  ]);
+  expect(summary(devices, [privateFields, { is_wired: "false" }])).toEqual({
+    accessPoints: 1,
+    switches: 1,
+    online: 1,
+    clients: 2,
+    wired: 0,
+    wireless: 0,
+    poePorts: 2,
+    poweredPorts: 0,
+    poeWatts: 0,
+  });
+  expect(() => deviceSummary([{ type: "usw", port_table: [null] }])).toThrow();
+  expect(() => summary(devices, [{}, []])).toThrow();
 });
 it.each([{ permission: false }, { isAdmin: false }])(
   "requires permission and an administrator: %o",

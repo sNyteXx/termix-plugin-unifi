@@ -1,7 +1,7 @@
 {
   "id": "unifi-manager",
   "name": "UniFi Manager",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Inspect access points, switches, connected clients and PoE ports on a self-hosted UniFi Network site.",
   "author": { "name": "sNyteXx", "url": "https://github.com/sNyteXx" },
   "license": "Apache-2.0",

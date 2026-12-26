@@ -27,6 +27,8 @@ Send a signed-in request or a Termix API key to `POST /plugin-api/unifi-manager/
 
 With `summaryOnly`, the result contains counts for `accessPoints`, `switches`, `online` (APs and switches in state 1), `clients`, `wired`, `wireless`, `poePorts`, `poweredPorts` (measured above zero) and the sum of available readings as `poeWatts`. A missing reading is excluded. No readings gives `null`. Unknown client connections count only toward the total. Use this mode for model integrations.
 
+Both modes read the device and client lists from the controller. In summary mode the plugin counts the devices before requesting the clients and skips the detail view and name index.
+
 The full view contains `site`, `devices`, `clients` and `poe`. Treat names, SSIDs, IP and MAC addresses as private. Neither mode returns credentials, session cookies or raw controller responses.
 
 The plugin reads only its own host login. It needs direct socket access for certificate pinning, user lookup to verify administrator status, host access checks, a private HTTP route and a UI surface. The login and logout affect only the temporary controller session. No background polling runs.

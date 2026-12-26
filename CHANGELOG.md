@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+### Changed
+
+- Summary requests count devices, PoE ports and clients directly, without building detail views or a device name index.
+
 ## 0.1.0
 
 ### Added
